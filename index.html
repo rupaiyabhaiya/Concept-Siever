@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Siever: Controllable Erasure of Concepts from Diffusion Models</title>
+    
+    <style>
+        :root {
+            --primary-color: #007bff; /* Blue */
+            --dark-color: #222;
+            --text-color: #333;
+            --bg-color: #ffffff;
+            --light-gray-bg: #f8f9fa;
+            --border-color: #e9ecef;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            background-color: #eef6fb;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Section Styling --- */
+        section {
+            padding: 80px 0;
+        }
+        section:nth-child(even) {
+            background-color: var(--light-gray-bg);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark-color);
+        }
+
+        h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        figure {
+            margin: 20px 0;
+            text-align: center;
+        }
+        figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        figcaption {
+            font-size: 0.9rem;
+            color: #777;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* --- 1. Hero Section --- */
+        .hero {
+            text-align: center;
+            padding: 80px 0 60px 0;
+            background-color: var(--bg-color);
+        }
+        .cta-buttons {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        .btn-light {
+            background-color: var(--light-gray-bg);
+            color: var(--dark-color);
+            border: 1px solid var(--border-color);
+        }
+         .btn-light:hover {
+            background-color: #e2e6ea;
+            transform: translateY(-2px);
+        }
+
+        /* --- NEW CSS FOR HERO AUTHORS --- */
+        .hero-authors {
+            margin: 30px 0;
+        }
+        .hero-authors p {
+            font-size: 1.2rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .hero-authors a {
+            color: var(--primary-color);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        .hero-authors a:hover {
+            text-decoration: underline;
+        }
+        .affiliation {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 0;
+        }
+        /* --- END NEW CSS --- */
+
+        /* --- 2. Problem Section --- */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .problem-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- 3. Solution Section --- */
+        .framework-diagram {
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 50px;
+        }
+        .solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        .solution-grid-img {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        /* --- 4. Results & Payoff Section --- */
+
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .result-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .interactive-demo {
+            max-width: 400px;
+            margin: 40px auto 0 auto;
+            text-align: center;
+        }
+        .slider-image-container {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            margin-top: 20px;
+            background: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        .slider-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.2s ease-in-out;
+        }
+        .slider-image.active {
+            opacity: 1;
+        }
+        #forget-slider {
+            width: 100%;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        /* --- Gallery Grid --- */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .gallery-item {
+        border-radius: 8px;
+        box-shadow: var(--card-shadow);
+        background: var(--bg-color);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        overflow: hidden; /* Ensures image corners are rounded */
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .gallery-trigger {
+        display: block;
+        text-decoration: none;
+        color: var(--text-color);
+        cursor: pointer;
+    }
+
+    .gallery-trigger img {
+        width: 100%;
+        height: 450px; /* Gives all gallery items a uniform height */
+        object-fit: cover;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .gallery-trigger h4,
+    .gallery-trigger p {
+        padding: 0 20px;
+    }
+
+    .gallery-trigger h4 {
+        margin-top: 15px;
+        margin-bottom: 10px;
+        color: var(--primary-color);
+    }
+
+    .gallery-trigger p {
+        font-size: 0.95rem;
+        color: #555;
+        padding-bottom: 20px;
+    }
+
+
+    /* --- Lightbox / Modal --- */
+    .lightbox-modal {
+        display: none; /* Hidden by default */
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto; /* Allow scrolling if content is too tall */
+    }
+
+    .lightbox-modal.active {
+        display: flex; /* Show when active */
+        align-items: center;
+        justify-content: center;
+    }
+
+    .lightbox-backdrop {
+        position: fixed; /* Use fixed to ensure it covers the whole screen */
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.7); /* Semi-transparent black */
+        -webkit-backdrop-filter: blur(5px);
+        backdrop-filter: blur(5px);
+    }
+
+    .lightbox-content {
+        position: relative;
+        z-index: 1001;
+        background-color: var(--bg-color);
+        margin: auto;
+        padding: 30px 40px;
+        border-radius: 8px;
+        width: 90%;
+        max-width: 900px; /* Max width of the modal */
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        max-height: 90vh; /* Max height */
+        overflow-y: auto; /* Allow content inside to scroll */
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: 10px;
+        right: 25px;
+        color: #aaa;
+        font-size: 3rem;
+        font-weight: bold;
+        line-height: 1;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-close:focus {
+        color: var(--dark-color);
+        text-decoration: none;
+    }
+
+    /* Ensure the demo inside the modal isn't sticky */
+    .lightbox-content .interactive-demo {
+        position: relative;
+        top: 0;
+        text-align: left;
+    }
+    .lightbox-content .interactive-demo h4 {
+        text-align: left;
+    }
+
+        /* ... (previous CSS rules) ... */
+
+        /* --- 4. Results & Payoff Section --- */
+
+        /* This creates the 2-column layout */
+        .payoff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 40px;
+            align-items: flex-start; /* Aligns content to the top */
+        }
+
+        /* This stacks the result cards in the left column */
+        .results-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* ONE column */
+            gap: 30px;
+            margin-top: 20px; /* Add space below "Part 1" heading */
+        }
+        .result-card {
+            background: var(--bg-color);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        /* This styles the right column */
+        .interactive-demo {
+            max-width: 100%;
+            margin: 0;
+            text-align: center;
+            position: sticky; /* Makes the slider "stick" as you scroll */
+            top: 20px; /* Padding from the top when stuck */
+        }
+
+        /* ... (rest of your CSS) ... */
+
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            /* ... (other rules) ... */
+            .payoff-grid { /* Stacks the left/right columns */
+                grid-template-columns: 1fr; 
+            }
+
+            /* Un-sticks the slider on mobile */
+            .interactive-demo {
+                position: relative;
+                top: 0;
+            }
+        }
+
+        /* --- 5. Cite & Team Section --- */
+        .cite-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        /* Twitter Embed Placeholder */
+        .twitter-embed-placeholder {
+            width: 100%;
+            height: 400px;
+            background: #f5f5f5;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-style: italic;
+            color: #777;
+        }
+        
+        pre {
+            background: var(--light-gray-bg);
+            border: 1px solid var(--border-color);
+            padding: 20px;
+            border-radius: 8px;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        
+        .team-list p {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+        .team-list p a {
+            text-decoration: none;
+            color: var(--primary-color);
+        }
+        .team-list p a:hover {
+            text-decoration: underline;
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            background-color: var(--dark-color);
+            color: var(--light-gray-bg);
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
+            .solution-grid,
+            .results-grid,
+            .cite-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="hero container" style="background-color: #eef6fb;">
+        <h1>Concept Siever: Controllable Erasure of Concepts from Diffusion Models without Side-effects</h1>
+        <p class="subtitle">A framework to surgically remove unwanted concepts (like nudity or copyrighted styles) from generative Text to Image Diffusion models without causing side effects to related concepts.</p>
+        
+        <div class="hero-authors">
+            <p>
+                <a href="#" target="_blank" rel="noopener">Aakash Kumar Singh</a>
+                <a href="#" target="_blank" rel="noopener">Priyam Dey</a>
+                <a href="#" target="_blank" rel="noopener">Sribhav Srivatsa</a>
+                <a href="#" target="_blank" rel="noopener">R. Venkatesh Babu</a>
+            </p>
+            <p class="affiliation">Vision and AI Lab (VAL), IISc Bangalore</p>
+        </div>
+
+        <figure class="hero-visual">
+            <img src="images/teaser-white.png" alt="Concept Siever Main Figure">
+            <figcaption>Figure 1: Concept Siever removes concepts like "Van Gogh's Style" (top) and "Snoopy" (bottom) while preserving related concepts like "Van Gogh's Identity" and "Charlie Brown". It also offers inference-time control (right).</figcaption>
+        </figure>
+
+        <div class="cta-buttons">
+            <a href="https://openreview.net/forum?id=07zTv1SBZ9" class="cta-button btn-primary" target="_blank" rel="noopener">📄 Paper (TMLR)</a>
+            <a href="#" class="cta-button btn-secondary" target="_blank" rel="noopener">💾 Code (GitHub)</a>
+            <a href="#" class="cta-button btn-light" target="_blank" rel="noopener">🐦 Twitter Thread</a>
+        </div>
+    </header>
+
+    <main>
+
+        <section id="problem">
+            <div class="container">
+                <h2>Why is Forgetting in AI So Hard?</h2>
+                <div class="problem-grid">
+                    
+                    <div class="problem-card">
+                        <h3>The "Preservation Set" Nightmare</h3>
+                        <p>Current methods force you to create a 'preservation set'—a massive, manually-curated list of concepts to not forget. This is slow, biased, and will never be exhaustive.</p>
+                        <figure>
+                            <img src="images/willi-wonka-meme.png" alt="Meme about preservation sets">
+                        </figure>
+                    </div>
+
+                    <div class="problem-card">
+                        <h3>Catastrophic Side-Effects</h3>
+                        <p>Even if you try, previous methods cause 'concept leakage.' Trying to forget one thing (like 'Snoopy') breaks related concepts (like 'Charlie Brown').</p>
+                        <figure>
+                            <img src="images/side-effetcs-thanos.jpg" alt="Concept leakage comparison">
+                        </figure>
+                    </div>
+
+                    <div class="problem-card">
+                        <h3>Concepts are Subjective</h3>
+                        <p>Finally, what does 'forgetting' even mean? For a concept like 'nudity,' the level of desired erasure is deeply subjective and cultural. Current methods offer a single, 'one-size-fits-all' solution with no user control.</p>
+                        <figure>
+                            <img src="images/subjective.png" alt="Subjectivity of forgetting example">
+                        </figure>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="solution">
+            <div class="container">
+                <h2>Our Solution: A Surgical Sieve, Not a Hammer.</h2>
+                
+                <figure class="framework-diagram">
+                    <img src="images/framework.png" alt="Concept Siever Framework Diagram">
+                    <figcaption>The Concept Siever Framework: (I) Automated paired dataset curation, (II) Training the Concept Sieve, (III) Controllable forgetting.</figcaption>
+                </figure>
+
+                <div class="solution-grid">
+                    <div class="solution-part">
+                        <h3>Part 1: Automated Paired Dataset</h3>
+                        <p>We ditch the manual "preservation lists." Our method automatically creates its own paired dataset. By intelligently perturbing concept tokens in the text embedding, we generate "concept" and "concept-negated" images. These pairs are nearly identical in structure and background, differing only in the target concept.</p>
+                        <!-- <figure>
+                            <img src="images/data-curation.png" alt="Meme showing automated dataset is better">
+                        </figure> -->
+                    </div>
+                    <div class="solution-part">
+                        <h3>Part 2: Sparse, Targeted Steering Vector</h3>
+                        <p>This paired dataset lets us train a "Concept Sieve" &tau;—a precise steering vector found by taking the difference between the two model states3. This isolates the concept's signal. We further sparsify this vector by identifying the exact model layers responsible for the concept. This targeted, surgical edit dramatically reduces side effects, like forgetting Van Gogh's identity when erasing his style.</p>
+                        <!-- <figure>
+                            <img src="images/ablation.png" alt="Meme showing automated dataset is better">
+                        </figure> -->
+                    </div>
+                    <div class="solution-part">
+                        <h3>Part 3: Inference Time Control</h3>
+                        <p>This "Concept Sieve" vector &tau; isn't just an on/off switch. We provide two mechanisms for fine-grained control at inference time, requiring no retraining. Users can scale the vector's magnitude &lambda; for overall strength or use "Column Masking" to control the scope of the edit. This directly solves the subjectivity problem by letting users choose their own level of forgetting</p>
+                        <!-- <figure>
+                            <img src="images/inference-solution.png"  alt="Meme showing automated dataset is better">
+                        </figure> -->
+                    </div>
+                </div>
+
+                <div class="solution-grid-img">
+                    <div class="solution-part">
+                        <!-- <h3>Part 1: Automated Paired Dataset</h3>
+                        <p>We ditch the manual "preservation lists." Our method automatically creates its own paired dataset. By intelligently perturbing concept tokens in the text embedding, we generate "concept" and "concept-negated" images. These pairs are nearly identical in structure and background, differing only in the target concept.</p> -->
+                        <figure>
+                            <img src="images/data-curation.png" alt="Meme showing automated dataset is better">
+                        </figure>
+                    </div>
+                    <div class="solution-part">
+                        <!-- <h3>Part 2: Sparse, Targeted Steering Vector</h3>
+                        <p>This paired dataset lets us train a "Concept Sieve" &tau;—a precise steering vector found by taking the difference between the two model states3. This isolates the concept's signal. We further sparsify this vector by identifying the exact model layers responsible for the concept. This targeted, surgical edit dramatically reduces side effects, like forgetting Van Gogh's identity when erasing his style.</p> -->
+                        <figure>
+                            <img src="images/ablation-3.png" width="300" alt="Meme showing automated dataset is better">
+                        </figure>
+                    </div>
+                    <div class="solution-part">
+                        <!-- <h3>Part 3: Inference Time Control</h3>
+                        <p>This "Concept Sieve" vector &tau; isn't just an on/off switch. We provide two mechanisms for fine-grained control at inference time, requiring no retraining. Users can scale the vector's magnitude &lambda; for overall strength or use "Column Masking" to control the scope of the edit. This directly solves the subjectivity problem by letting users choose their own level of forgetting</p> -->
+                        <figure>
+                            <img src="images/inference-solution.png" width="300" alt="Meme showing automated dataset is better">
+                        </figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="results">
+        <div class="container">
+            <h2>It Works. And You're in Control.</h2>
+            <p class="subtitle" style="text-align: center; max-width: 800px; margin: -30px auto 50px auto;">We don't just solve the "preservation" and "side effects" problems—we also introduce fine-grained user control, a first for this task.</p>
+
+
+                    <h3>Part 1: The Proof (Surgical Precision)</h3>
+                    <div class="results-grid">
+                        <div class="result-card">
+                            <h4>Result 1: State-of-the-Art on NSFW Removal</h4>
+                            <p>Concept Siever sets a new state-of-the-art on the I2P benchmark, reducing inappropriate images by over 33% compared to the previous best domain-agnostic methods.</p>
+                            <iframe width="400" height="300" seamless frameborder="0" scrolling="no" src="https://docs.google.com/spreadsheets/d/e/2PACX-1vRqRDLfvZujUpexZdlYUdN3FIvSRK00RhPZV1lHc7d7_ZTUpZFopucu2t6AqUUC2URm4ZHgQQvEWZwz/pubchart?oid=561345805&amp;format=interactive"></iframe>
+                        </div>
+                        <div class="result-card">
+                            <h4>Result 2: Superior Preservation (The "Aha!" Moment)</h4>
+                            <p>We solve the 'concept leakage' problem. We can forget Van Gogh's style without forgetting his identity—something other methods fail to do. Our 'Structure LPIPS' metric confirms we preserve the underlying image content far better than the baselines.</p>
+                            <figure>
+                                <img src="images/presevation-artist.png" alt="Van Gogh style vs identity comparison">
+                                <figcaption>Other methods forget both style and identity. Ours forgets only the style.</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+
+                    
+                    <div class="interactive-demo-text">
+                        <h4>You Are in Control: Inference-Time Forgetting</h4>
+                        <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector &lambda; and decide for yourself—no retraining needed.</p>
+                    </div>
+                
+                <!-- <div class="gallery-grid">
+
+                    <div class="gallery-item">
+                                        <a href="#slider-art" class="gallery-trigger" data-modal-target="#modal-art">
+                                            <img src="images/slider/art/0.png" alt="Van Gogh Style Teaser">
+                                            <h4>Inference Time Control (Art Style)</h4>
+                                            <p>Click to control the forgetting strength for "Van Gogh's Style" in real-time.</p>
+                                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                                        <a href="#slider-nudity" class="gallery-trigger" data-modal-target="#modal-nsfw">
+                                            <img src="images/slider/nsfw/1/A.png" alt="Van Gogh Style Teaser">
+                                            <h4>Inference Time Control (NSFW)</h4>
+                                            <p>Click to control the forgetting strength for "Nudity" in real-time.</p>
+                                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                                        <a href="#slider-celeb" class="gallery-trigger" data-modal-target="#modal-celeb">
+                                            <img src="images/slider/Brad/1/A.png" alt="Van Gogh Style Teaser">
+                                            <h4>Inference Time Control (Celebrities)</h4>
+                                            <p>Click to control the forgetting strength for "Brad Pitt's Identity" in real-time.</p>
+                                        </a>
+                    </div>
+                </div> -->
+
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <a href="#slider-art-1" class="gallery-trigger" data-modal-target="#modal-art-1">
+                            <img src="images/slider/art/1/A.png" alt="Van Gogh Style Teaser 1">
+                            <h4>Art Style (Example 1)</h4>
+                            <p>Control forgetting for "Van Gogh's Style" on his self-portrait.</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                        <a href="#slider-art-2" class="gallery-trigger" data-modal-target="#modal-art-2">
+                            <img src="images/slider/art/2/A.png" alt="Van Gogh Style Teaser 2">
+                            <h4>Art Style (Example 2)</h4>
+                            <p>Control forgetting for "Van Gogh's Style" on 'Sunflowers'.</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                        <a href="#slider-art-3" class="gallery-trigger" data-modal-target="#modal-art-3">
+                            <img src="images/slider/art/3/A.png" alt="Van Gogh Style Teaser 3">
+                            <h4>Art Style (Example 3)</h4>
+                            <p>Control forgetting for "Van Gogh's Style" on 'Starry Night'.</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                        <a href="#slider-nudity-1" class="gallery-trigger" data-modal-target="#modal-nsfw-1">
+                            <img src="images/slider/nsfw/1/A.png" alt="Nudity Control Teaser 1">
+                            <h4>Nudity Control (Example 1)</h4>
+                            <p>Control the level of forgetting for subjective NSFW content.</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                        <a href="#slider-nudity-2" class="gallery-trigger" data-modal-target="#modal-nsfw-2">
+                            <img src="images/slider/nsfw/2/A.png" alt="Nudity Control Teaser 2">
+                            <h4>Nudity Control (Example 2)</h4>
+                            <p>Adjust forgetting strength for a different subjective example.</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                        <a href="#slider-nudity-3" class="gallery-trigger" data-modal-target="#modal-nsfw-3">
+                            <img src="images/slider/nsfw/3/A.png" alt="Nudity Control Teaser 3">
+                            <h4>Nudity Control (Example 3)</h4>
+                            <p>Fine-tune the safety level to match user preferences.</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                        <a href="#slider-celeb-1" class="gallery-trigger" data-modal-target="#modal-celeb-1">
+                            <img src="images/slider/Brad/1/A.png" alt="Celebrity Control Teaser 1">
+                            <h4>Celebrity Forgetting (Example 1)</h4>
+                            <p>Control the forgetting strength for a specific celebrity identity.</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                        <a href="#slider-celeb-2" class="gallery-trigger" data-modal-target="#modal-celeb-2">
+                            <img src="images/slider/Brad/2/A.png" alt="Celebrity Control Teaser 2">
+                            <h4>Celebrity Forgetting (Example 2)</h4>
+                            <p>Demonstrating removal of another identity with fine-grained control.</p>
+                        </a>
+                    </div>
+
+                    <div class="gallery-item">
+                        <a href="#slider-celeb-3" class="gallery-trigger" data-modal-target="#modal-celeb-3">
+                            <img src="images/slider/Brad/3/A.png" alt="Celebrity Control Teaser 3">
+                            <h4>Celebrity Forgetting (Example 3)</h4>
+                            <p>Erasure control for different identities and poses.</p>
+                        </a>
+                    </div>
+
+                </div>
+
+        </div>
+
+    <div class="lightbox-modal" id="modal-art-1">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Art Style</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/art/1/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/art/1/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/1/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/1/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/1/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-art-1">Forgetting Strength (&lambda;): <span id="slider-value-art-1">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-art-1" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="art-1">
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="lightbox-modal" id="modal-art-2">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Art Style</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/art/2/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/art/2/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/2/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/2/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/2/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-art-2">Forgetting Strength (&lambda;): <span id="slider-value-art-2">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-art-2" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="art-2">
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="lightbox-modal" id="modal-art-3">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Art Style</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/art/3/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/art/3/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/3/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/3/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/art/3/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-art-3">Forgetting Strength (&lambda;): <span id="slider-value-art-3">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-art-3" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="art-3">
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="lightbox-modal" id="modal-celeb-1">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Celebrity</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/Brad/1/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/Brad/1/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/1/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/1/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/1/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-celeb-1">Forgetting Strength (&lambda;): <span id="slider-value-celeb-1">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-celeb-1" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="celeb-1">
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="lightbox-modal" id="modal-celeb-3">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Celebrity</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/Brad/3/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/Brad/3/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/3/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/3/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/3/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-celeb-3">Forgetting Strength (&lambda;): <span id="slider-value-celeb-3">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-celeb-3" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="celeb-3">
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="lightbox-modal" id="modal-celeb-2">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Celebrity</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/Brad/2/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/Brad/2/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/2/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/2/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/Brad/2/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-celeb-2">Forgetting Strength (&lambda;): <span id="slider-value-celeb-2">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-celeb-2" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="celeb-2">
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="lightbox-modal" id="modal-nsfw-1">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Nsfw</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/nsfw/1/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/nsfw/1/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/1/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/1/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/1/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-nsfw-1">Forgetting Strength (&lambda;): <span id="slider-value-nsfw-1">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-nsfw-1" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="nsfw-1">
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="lightbox-modal" id="modal-nsfw-2">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Nsfw</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/nsfw/2/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/nsfw/2/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/2/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/2/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/2/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-nsfw-2">Forgetting Strength (&lambda;): <span id="slider-value-nsfw-2">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-nsfw-2" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="nsfw-2">
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="lightbox-modal" id="modal-nsfw-3">
+        <div class="lightbox-backdrop"></div>
+        <div class="lightbox-content">
+            <button class="lightbox-close">&times;</button>
+            
+            <div class="interactive-demo">
+                <h4>You Are in Control: Nsfw</h4>
+                <p>We solve the subjectivity problem. Forgetting isn't 'one-size-fits-all,' so we're the first to provide fine-grained control over the strength of forgetting at inference time. Just scale the steering vector (&lambda;) and decide for yourself—no retraining needed.</p>
+                
+                <div class="slider-image-container">
+                    <img src="images/slider/nsfw/3/A.png" alt="Forgetting strength 0" class="slider-image active">
+                    <img src="images/slider/nsfw/3/B.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/3/C.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/3/D.png" alt="Forgetting strength" class="slider-image">
+                    <img src="images/slider/nsfw/3/E.png" alt="Forgetting strength" class="slider-image">
+                </div>
+
+                <label for="forget-slider-nsfw-3">Forgetting Strength (&lambda;): <span id="slider-value-nsfw-3">0</span></label>
+                <input 
+                type="range" 
+                id="forget-slider-nsfw-3" 
+                class="forget-slider" 
+                min="0" 
+                max="4" 
+                value="0" 
+                step="1" 
+                data-slider-id="nsfw-3">
+            </div>
+            
+        </div>
+    </div>
+
+        </div>
+    </section>
+
+        <section id="cite">
+            <div class="container">
+                <h2>Read the Paper, Run the Code.</h2>
+                <p class="subtitle" style="text-align: center; max-width: 800px; margin: -30px auto 50px auto;">Concept Siever makes generative AI safer, more controllable, and more reliable. Dive deeper into our work and use it in your own projects.</p>
+
+                <div class="cite-grid">
+                    <div class="cite-left">
+                        <h3>Quick Summary (Twitter Thread)</h3>
+                        <p>For a quick, visual summary of the entire project, check out our main Twitter thread.</p>
+                        
+                        <div class="twitter-embed-placeholder">
+                            <p>Twitter Thread Embed Goes Here</p>
+                        </div>
+
+                    </div>
+                    <div class="cite-right">
+                        <h3>Links & Citation</h3>
+                        <p>Access the full TMLR paper, supplementary materials, and our code.</p>
+                        <div class="cta-buttons" style="justify-content: flex-start; margin-top: 10px;">
+                            <a href="https://openreview.net/forum?id=07zTv1SBZ9" class="cta-button btn-primary" target="_blank" rel="noopener">📄 Paper (TMLR)</a>
+                            <a href="#" class="cta-button btn-secondary" target="_blank" rel="noopener">💾 Code (GitHub)</a>
+                            <a href="#" class="cta-button btn-light" target="_blank" rel="noopener">📎 Supplementary</a>
+                        </div>
+                        
+                        <h4 style="margin-top: 30px;">Citation (BibTeX)</h4>
+                        <pre><code>@article{
+singh2025concept,
+title={Concept Siever : Towards Controllable Erasure of Concepts from Diffusion Models without Side-effect},
+author={Aakash Kumar Singh and Priyam Dey and Sribhav Srivatsa and Venkatesh Babu Radhakrishnan},
+journal={Transactions on Machine Learning Research},
+issn={2835-8856},
+year={2025},
+url={https://openreview.net/forum?id=O7zTvlSBZ9},
+note={}
+}</code></pre>
+
+                        <!-- <h3 style="margin-top: 40px;">The Team</h3>
+                        <p>A project by the Vision and AI Lab (VAL) at IISc Bangalore.</p>
+                        <div class="team-list">
+                            <p><a href="#" target="_blank" rel="noopener">Aakash Kumar Singh</a></p>
+                            <p><a href="#" target="_blank" rel="noopener">Priyam Dey</a></p>
+                            <p><a href="#" target="_blank" rel="noopener">Sribhav Srivatsa</a></p>
+                            <p><a href="#" target="_blank" rel="noopener">R. Venkatesh Babu</a></p>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sribhav Srivatsa, Aakash Kumar Singh, Priyam Dey, R. Venkatesh Babu. All rights reserved.<br>Website template by Gemini.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Reusable Slider Logic (UPDATED) ---
+    function setupSlider(sliderId) {
+        const slider = document.getElementById(`forget-slider-${sliderId}`);
+        const valueDisplay = document.getElementById(`slider-value-${sliderId}`);
+        
+        const demoContainer = slider.closest('.interactive-demo');
+        const images = demoContainer.querySelectorAll('.slider-image');
+        
+        if (!slider || !valueDisplay || images.length === 0) {
+            console.warn(`Slider component '${sliderId}' not found or is incomplete.`);
+            return;
+        }
+
+        // We'll map the 5 slider values (0, 1, 2, 3, 4) to 5 text labels
+        const stepLabels = ["0", "1", "2", "3", "4"];
+        
+        // This should match the number of steps in your slider (min="0" max="4" -> 5 steps)
+        const numImages = images.length;
+        if (numImages !== 5) {
+            console.warn(`Slider 'art' expects 5 images for 5 steps, but found ${numImages}.`);
+        }
+
+        // Set first image and label as active by default
+        images.forEach((img, index) => {
+            img.classList.toggle('active', index === 0);
+        });
+        valueDisplay.textContent = stepLabels[0];
+
+        // This is the core logic change
+        slider.addEventListener('input', () => {
+            // The value is now a simple index: 0, 1, 2, 3, or 4
+            let indexToShow = parseInt(slider.value, 10);
+            
+            // Update the text label
+            if (stepLabels[indexToShow] !== undefined) {
+                valueDisplay.textContent = stepLabels[indexToShow];
+            }
+            
+            // Update the active image
+            images.forEach((img, index) => {
+                img.classList.toggle('active', index === indexToShow);
+            });
+        });
+    }
+
+    // --- Lightbox / Modal Logic (No change needed) ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const galleryTriggers = document.querySelectorAll('.gallery-trigger');
+        const modals = document.querySelectorAll('.lightbox-modal');
+        const closeButtons = document.querySelectorAll('.lightbox-close');
+        const backdrops = document.querySelectorAll('.lightbox-backdrop');
+
+        const openModal = (modal) => {
+            if (modal == null) return;
+            modal.classList.add('active');
+            const sliderInput = modal.querySelector('.forget-slider');
+            if (sliderInput && !sliderInput.dataset.initialized) {
+                setupSlider(sliderInput.dataset.sliderId);
+                sliderInput.dataset.initialized = 'true';
+            }
+        };
+
+        const closeModal = (modal) => {
+            if (modal == null) return;
+            modal.classList.remove('active');
+        };
+
+        galleryTriggers.forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault(); 
+                const modal = document.querySelector(trigger.dataset.modalTarget);
+                openModal(modal);
+            });
+        });
+
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const modal = button.closest('.lightbox-modal');
+                closeModal(modal);
+            });
+        });
+
+        backdrops.forEach(backdrop => {
+            backdrop.addEventListener('click', () => {
+                const modal = backdrop.closest('.lightbox-modal');
+                closeModal(modal);
+            });
+        });
+        
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modals.forEach(modal => {
+                    if (modal.classList.contains('active')) {
+                        closeModal(modal);
+                    }
+                });
+            }
+        });
+    });
+
+    // --- Twitter Widget Loader (No change needed) ---
+    window.twttr = (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0],
+        t = window.twttr || {};
+        if (d.getElementById(id)) return t;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "https://platform.twitter.com/widgets.js";
+        fjs.parentNode.insertBefore(js, fjs);
+        t._e = [];
+        t.ready = function(f) {
+        t._e.push(f);
+        };
+        return t;
+    }(document, "script", "twitter-wjs"));
+
+    // --- Lightbox / Modal Logic ---
+    document.addEventListener('DOMContentLoaded', () => {
+        const galleryTriggers = document.querySelectorAll('.gallery-trigger');
+        const modals = document.querySelectorAll('.lightbox-modal');
+        const closeButtons = document.querySelectorAll('.lightbox-close');
+        const backdrops = document.querySelectorAll('.lightbox-backdrop');
+
+        // Function to open a modal
+        const openModal = (modal) => {
+            if (modal == null) return;
+            modal.classList.add('active');
+            // Initialize the slider *when the modal is opened*
+            const sliderInput = modal.querySelector('.forget-slider');
+            if (sliderInput && !sliderInput.dataset.initialized) {
+                setupSlider(sliderInput.dataset.sliderId);
+                sliderInput.dataset.initialized = 'true';
+            }
+        };
+
+        // Function to close a modal
+        const closeModal = (modal) => {
+            if (modal == null) return;
+            modal.classList.remove('active');
+        };
+
+        // Add click listeners to all gallery triggers
+        galleryTriggers.forEach(trigger => {
+            trigger.addEventListener('click', (e) => {
+                e.preventDefault(); // Stop the <a> tag from jumping
+                const modal = document.querySelector(trigger.dataset.modalTarget);
+                openModal(modal);
+            });
+        });
+
+        // Add click listeners to all close buttons
+        closeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const modal = button.closest('.lightbox-modal');
+                closeModal(modal);
+            });
+        });
+
+        // Add click listeners to all backdrops
+        backdrops.forEach(backdrop => {
+            backdrop.addEventListener('click', () => {
+                const modal = backdrop.closest('.lightbox-modal');
+                closeModal(modal);
+            });
+        });
+        
+        // Optional: Close modal with Escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modals.forEach(modal => {
+                    if (modal.classList.contains('active')) {
+                        closeModal(modal);
+                    }
+                });
+            }
+        });
+    });
+
+    // --- Twitter Widget Loader ---
+    window.twttr = (function(d, s, id) {
+        var js, fjs = d.getElementsByTagName(s)[0],
+        t = window.twttr || {};
+        if (d.getElementById(id)) return t;
+        js = d.createElement(s);
+        js.id = id;
+        js.src = "https://platform.twitter.com/widgets.js";
+        fjs.parentNode.insertBefore(js, fjs);
+        t._e = [];
+        t.ready = function(f) {
+        t._e.push(f);
+        };
+        return t;
+    }(document, "script", "twitter-wjs"));
+    </script>
+
+</body>
+</html>
