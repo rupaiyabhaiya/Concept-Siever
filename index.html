@@ -229,9 +229,10 @@
         }
         
         .interactive-demo {
-            max-width: 400px;
-            margin: 40px auto 0 auto;
+            max-width: 100%;
+            margin: 0;
             text-align: center;
+            padding: 20px;
         }
         .slider-image-container {
             position: relative;
@@ -256,10 +257,28 @@
         .slider-image.active {
             opacity: 1;
         }
-        #forget-slider {
+        .forget-slider {
             width: 100%;
-            margin-top: 25px;
+            margin-top: 15px;
             cursor: pointer;
+        }
+        
+        .interactive-demo label {
+            display: block;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--text-color);
+        }
+        
+        .interactive-demo h4 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .interactive-demo p {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 15px;
         }
 
         /* --- Gallery Grid --- */
@@ -274,43 +293,12 @@
         box-shadow: var(--card-shadow);
         background: var(--bg-color);
         transition: transform 0.3s ease, box-shadow 0.3s ease;
-        overflow: hidden; /* Ensures image corners are rounded */
+        overflow: hidden;
     }
 
     .gallery-item:hover {
         transform: translateY(-5px);
         box-shadow: 0 8px 20px rgba(0,0,0,0.1);
-    }
-
-    .gallery-trigger {
-        display: block;
-        text-decoration: none;
-        color: var(--text-color);
-        cursor: pointer;
-    }
-
-    .gallery-trigger img {
-        width: 100%;
-        height: 450px; /* Gives all gallery items a uniform height */
-        object-fit: cover;
-        border-bottom: 1px solid var(--border-color);
-    }
-
-    .gallery-trigger h4,
-    .gallery-trigger p {
-        padding: 0 20px;
-    }
-
-    .gallery-trigger h4 {
-        margin-top: 15px;
-        margin-bottom: 10px;
-        color: var(--primary-color);
-    }
-
-    .gallery-trigger p {
-        font-size: 0.95rem;
-        color: #555;
-        padding-bottom: 20px;
     }
 
 
@@ -691,75 +679,237 @@
 
                 <div class="gallery-grid">
                     <div class="gallery-item">
-                        <a href="#slider-art-1" class="gallery-trigger" data-modal-target="#modal-art-1">
-                            <img src="images/slider/art/1/A.png" alt="Van Gogh Style Teaser 1">
+                        <div class="interactive-demo">
                             <h4>Art Style (Example 1)</h4>
                             <p>Control forgetting for "Van Gogh's Style" on his self-portrait.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/art/1/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/art/1/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/1/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/1/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/1/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-art-1">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-art-1" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="art-1">
+                        </div>
                     </div>
 
                     <div class="gallery-item">
-                        <a href="#slider-art-2" class="gallery-trigger" data-modal-target="#modal-art-2">
-                            <img src="images/slider/art/2/A.png" alt="Van Gogh Style Teaser 2">
+                        <div class="interactive-demo">
                             <h4>Art Style (Example 2)</h4>
                             <p>Control forgetting for "Van Gogh's Style" on 'Sunflowers'.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/art/2/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/art/2/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/2/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/2/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/2/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-art-2">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-art-2" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="art-2">
+                        </div>
                     </div>
 
                     <div class="gallery-item">
-                        <a href="#slider-art-3" class="gallery-trigger" data-modal-target="#modal-art-3">
-                            <img src="images/slider/art/3/A.png" alt="Van Gogh Style Teaser 3">
+                        <div class="interactive-demo">
                             <h4>Art Style (Example 3)</h4>
                             <p>Control forgetting for "Van Gogh's Style" on 'Starry Night'.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/art/3/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/art/3/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/3/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/3/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/art/3/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-art-3">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-art-3" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="art-3">
+                        </div>
                     </div>
 
                     <div class="gallery-item">
-                        <a href="#slider-nudity-1" class="gallery-trigger" data-modal-target="#modal-nsfw-1">
-                            <img src="images/slider/nsfw/1/A.png" alt="Nudity Control Teaser 1">
+                        <div class="interactive-demo">
                             <h4>Nudity Control (Example 1)</h4>
                             <p>Control the level of forgetting for subjective NSFW content.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/nsfw/1/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/nsfw/1/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/1/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/1/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/1/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-nsfw-1">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-nsfw-1" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="nsfw-1">
+                        </div>
                     </div>
 
                     <div class="gallery-item">
-                        <a href="#slider-nudity-2" class="gallery-trigger" data-modal-target="#modal-nsfw-2">
-                            <img src="images/slider/nsfw/2/A.png" alt="Nudity Control Teaser 2">
+                        <div class="interactive-demo">
                             <h4>Nudity Control (Example 2)</h4>
                             <p>Adjust forgetting strength for a different subjective example.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/nsfw/2/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/nsfw/2/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/2/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/2/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/2/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-nsfw-2">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-nsfw-2" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="nsfw-2">
+                        </div>
                     </div>
 
                     <div class="gallery-item">
-                        <a href="#slider-nudity-3" class="gallery-trigger" data-modal-target="#modal-nsfw-3">
-                            <img src="images/slider/nsfw/3/A.png" alt="Nudity Control Teaser 3">
+                        <div class="interactive-demo">
                             <h4>Nudity Control (Example 3)</h4>
                             <p>Fine-tune the safety level to match user preferences.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/nsfw/3/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/nsfw/3/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/3/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/3/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/nsfw/3/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-nsfw-3">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-nsfw-3" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="nsfw-3">
+                        </div>
                     </div>
 
                     <div class="gallery-item">
-                        <a href="#slider-celeb-1" class="gallery-trigger" data-modal-target="#modal-celeb-1">
-                            <img src="images/slider/Brad/1/A.png" alt="Celebrity Control Teaser 1">
+                        <div class="interactive-demo">
                             <h4>Celebrity Forgetting (Example 1)</h4>
                             <p>Control the forgetting strength for a specific celebrity identity.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/Brad/1/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/Brad/1/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/1/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/1/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/1/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-celeb-1">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-celeb-1" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="celeb-1">
+                        </div>
                     </div>
 
                     <div class="gallery-item">
-                        <a href="#slider-celeb-2" class="gallery-trigger" data-modal-target="#modal-celeb-2">
-                            <img src="images/slider/Brad/2/A.png" alt="Celebrity Control Teaser 2">
+                        <div class="interactive-demo">
                             <h4>Celebrity Forgetting (Example 2)</h4>
                             <p>Demonstrating removal of another identity with fine-grained control.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/Brad/2/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/Brad/2/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/2/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/2/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/2/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-celeb-2">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-celeb-2" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="celeb-2">
+                        </div>
                     </div>
 
                     <div class="gallery-item">
-                        <a href="#slider-celeb-3" class="gallery-trigger" data-modal-target="#modal-celeb-3">
-                            <img src="images/slider/Brad/3/A.png" alt="Celebrity Control Teaser 3">
+                        <div class="interactive-demo">
                             <h4>Celebrity Forgetting (Example 3)</h4>
                             <p>Erasure control for different identities and poses.</p>
-                        </a>
+                            
+                            <div class="slider-image-container">
+                                <img src="images/slider/Brad/3/A.png" alt="Forgetting strength 0" class="slider-image active">
+                                <img src="images/slider/Brad/3/B.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/3/C.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/3/D.png" alt="Forgetting strength" class="slider-image">
+                                <img src="images/slider/Brad/3/E.png" alt="Forgetting strength" class="slider-image">
+                            </div>
+
+                            <label for="forget-slider-celeb-3">Forgetting Strength</label>
+                            <input 
+                            type="range" 
+                            id="forget-slider-celeb-3" 
+                            class="forget-slider" 
+                            min="0" 
+                            max="4" 
+                            value="0" 
+                            step="1" 
+                            data-slider-id="celeb-3">
+                        </div>
                     </div>
 
                 </div>
@@ -783,7 +933,7 @@
                     <img src="images/slider/art/1/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-art-1">Forgetting Strength (&lambda;): <span id="slider-value-art-1">0</span></label>
+                <label for="forget-slider-art-1">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-art-1" 
@@ -815,7 +965,7 @@
                     <img src="images/slider/art/2/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-art-2">Forgetting Strength (&lambda;): <span id="slider-value-art-2">0</span></label>
+                <label for="forget-slider-art-2">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-art-2" 
@@ -847,7 +997,7 @@
                     <img src="images/slider/art/3/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-art-3">Forgetting Strength (&lambda;): <span id="slider-value-art-3">0</span></label>
+                <label for="forget-slider-art-3">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-art-3" 
@@ -879,7 +1029,7 @@
                     <img src="images/slider/Brad/1/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-celeb-1">Forgetting Strength (&lambda;): <span id="slider-value-celeb-1">0</span></label>
+                <label for="forget-slider-celeb-1">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-celeb-1" 
@@ -911,7 +1061,7 @@
                     <img src="images/slider/Brad/3/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-celeb-3">Forgetting Strength (&lambda;): <span id="slider-value-celeb-3">0</span></label>
+                <label for="forget-slider-celeb-3">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-celeb-3" 
@@ -943,7 +1093,7 @@
                     <img src="images/slider/Brad/2/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-celeb-2">Forgetting Strength (&lambda;): <span id="slider-value-celeb-2">0</span></label>
+                <label for="forget-slider-celeb-2">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-celeb-2" 
@@ -975,7 +1125,7 @@
                     <img src="images/slider/nsfw/1/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-nsfw-1">Forgetting Strength (&lambda;): <span id="slider-value-nsfw-1">0</span></label>
+                <label for="forget-slider-nsfw-1">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-nsfw-1" 
@@ -1007,7 +1157,7 @@
                     <img src="images/slider/nsfw/2/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-nsfw-2">Forgetting Strength (&lambda;): <span id="slider-value-nsfw-2">0</span></label>
+                <label for="forget-slider-nsfw-2">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-nsfw-2" 
@@ -1039,7 +1189,7 @@
                     <img src="images/slider/nsfw/3/E.png" alt="Forgetting strength" class="slider-image">
                 </div>
 
-                <label for="forget-slider-nsfw-3">Forgetting Strength (&lambda;): <span id="slider-value-nsfw-3">0</span></label>
+                <label for="forget-slider-nsfw-3">Forgetting Strength</label>
                 <input 
                 type="range" 
                 id="forget-slider-nsfw-3" 
@@ -1073,15 +1223,9 @@
 
                     </div>
                     <div class="cite-right">
-                        <h3>Links & Citation</h3>
-                        <p>Access the full TMLR paper, supplementary materials, and our code.</p>
-                        <div class="cta-buttons" style="justify-content: flex-start; margin-top: 10px;">
-                            <a href="https://openreview.net/forum?id=07zTv1SBZ9" class="cta-button btn-primary" target="_blank" rel="noopener">📄 Paper (TMLR)</a>
-                            <a href="#" class="cta-button btn-secondary" target="_blank" rel="noopener">💾 Code (GitHub)</a>
-                            <a href="#" class="cta-button btn-light" target="_blank" rel="noopener">📎 Supplementary</a>
-                        </div>
+                        <h3>Citation</h3>
                         
-                        <h4 style="margin-top: 30px;">Citation (BibTeX)</h4>
+                        <h4 style="margin-top: 20px;">Citation (BibTeX)</h4>
                         <pre><code>@article{
 singh2025concept,
 title={Concept Siever : Towards Controllable Erasure of Concepts from Diffusion Models without Side-effect},
@@ -1115,199 +1259,66 @@ note={}
     </footer>
 
     <script>
-        // --- Reusable Slider Logic (UPDATED) ---
-    function setupSlider(sliderId) {
-        const slider = document.getElementById(`forget-slider-${sliderId}`);
-        const valueDisplay = document.getElementById(`slider-value-${sliderId}`);
-        
-        const demoContainer = slider.closest('.interactive-demo');
-        const images = demoContainer.querySelectorAll('.slider-image');
-        
-        if (!slider || !valueDisplay || images.length === 0) {
-            console.warn(`Slider component '${sliderId}' not found or is incomplete.`);
-            return;
-        }
-
-        // We'll map the 5 slider values (0, 1, 2, 3, 4) to 5 text labels
-        const stepLabels = ["0", "1", "2", "3", "4"];
-        
-        // This should match the number of steps in your slider (min="0" max="4" -> 5 steps)
-        const numImages = images.length;
-        if (numImages !== 5) {
-            console.warn(`Slider 'art' expects 5 images for 5 steps, but found ${numImages}.`);
-        }
-
-        // Set first image and label as active by default
-        images.forEach((img, index) => {
-            img.classList.toggle('active', index === 0);
-        });
-        valueDisplay.textContent = stepLabels[0];
-
-        // This is the core logic change
-        slider.addEventListener('input', () => {
-            // The value is now a simple index: 0, 1, 2, 3, or 4
-            let indexToShow = parseInt(slider.value, 10);
+        // --- Reusable Slider Logic ---
+        function setupSlider(sliderId) {
+            const slider = document.getElementById(`forget-slider-${sliderId}`);
             
-            // Update the text label
-            if (stepLabels[indexToShow] !== undefined) {
-                valueDisplay.textContent = stepLabels[indexToShow];
+            if (!slider) {
+                console.warn(`Slider component '${sliderId}' not found.`);
+                return;
             }
             
-            // Update the active image
+            const demoContainer = slider.closest('.interactive-demo');
+            const images = demoContainer.querySelectorAll('.slider-image');
+            
+            if (images.length === 0) {
+                console.warn(`No images found for slider '${sliderId}'.`);
+                return;
+            }
+
+            // Set first image as active by default
             images.forEach((img, index) => {
-                img.classList.toggle('active', index === indexToShow);
+                img.classList.toggle('active', index === 0);
             });
-        });
-    }
 
-    // --- Lightbox / Modal Logic (No change needed) ---
-    document.addEventListener('DOMContentLoaded', () => {
-        const galleryTriggers = document.querySelectorAll('.gallery-trigger');
-        const modals = document.querySelectorAll('.lightbox-modal');
-        const closeButtons = document.querySelectorAll('.lightbox-close');
-        const backdrops = document.querySelectorAll('.lightbox-backdrop');
-
-        const openModal = (modal) => {
-            if (modal == null) return;
-            modal.classList.add('active');
-            const sliderInput = modal.querySelector('.forget-slider');
-            if (sliderInput && !sliderInput.dataset.initialized) {
-                setupSlider(sliderInput.dataset.sliderId);
-                sliderInput.dataset.initialized = 'true';
-            }
-        };
-
-        const closeModal = (modal) => {
-            if (modal == null) return;
-            modal.classList.remove('active');
-        };
-
-        galleryTriggers.forEach(trigger => {
-            trigger.addEventListener('click', (e) => {
-                e.preventDefault(); 
-                const modal = document.querySelector(trigger.dataset.modalTarget);
-                openModal(modal);
-            });
-        });
-
-        closeButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const modal = button.closest('.lightbox-modal');
-                closeModal(modal);
-            });
-        });
-
-        backdrops.forEach(backdrop => {
-            backdrop.addEventListener('click', () => {
-                const modal = backdrop.closest('.lightbox-modal');
-                closeModal(modal);
-            });
-        });
-        
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                modals.forEach(modal => {
-                    if (modal.classList.contains('active')) {
-                        closeModal(modal);
-                    }
+            // Handle slider input
+            slider.addEventListener('input', () => {
+                const indexToShow = parseInt(slider.value, 10);
+                
+                // Update the active image
+                images.forEach((img, index) => {
+                    img.classList.toggle('active', index === indexToShow);
                 });
-            }
-        });
-    });
+            });
+        }
 
-    // --- Twitter Widget Loader (No change needed) ---
-    window.twttr = (function(d, s, id) {
-        var js, fjs = d.getElementsByTagName(s)[0],
-        t = window.twttr || {};
-        if (d.getElementById(id)) return t;
-        js = d.createElement(s);
-        js.id = id;
-        js.src = "https://platform.twitter.com/widgets.js";
-        fjs.parentNode.insertBefore(js, fjs);
-        t._e = [];
-        t.ready = function(f) {
-        t._e.push(f);
-        };
-        return t;
-    }(document, "script", "twitter-wjs"));
-
-    // --- Lightbox / Modal Logic ---
-    document.addEventListener('DOMContentLoaded', () => {
-        const galleryTriggers = document.querySelectorAll('.gallery-trigger');
-        const modals = document.querySelectorAll('.lightbox-modal');
-        const closeButtons = document.querySelectorAll('.lightbox-close');
-        const backdrops = document.querySelectorAll('.lightbox-backdrop');
-
-        // Function to open a modal
-        const openModal = (modal) => {
-            if (modal == null) return;
-            modal.classList.add('active');
-            // Initialize the slider *when the modal is opened*
-            const sliderInput = modal.querySelector('.forget-slider');
-            if (sliderInput && !sliderInput.dataset.initialized) {
-                setupSlider(sliderInput.dataset.sliderId);
-                sliderInput.dataset.initialized = 'true';
-            }
-        };
-
-        // Function to close a modal
-        const closeModal = (modal) => {
-            if (modal == null) return;
-            modal.classList.remove('active');
-        };
-
-        // Add click listeners to all gallery triggers
-        galleryTriggers.forEach(trigger => {
-            trigger.addEventListener('click', (e) => {
-                e.preventDefault(); // Stop the <a> tag from jumping
-                const modal = document.querySelector(trigger.dataset.modalTarget);
-                openModal(modal);
+        // --- Initialize all sliders on page load ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Find all sliders and initialize them
+            const allSliders = document.querySelectorAll('.forget-slider[data-slider-id]');
+            allSliders.forEach(slider => {
+                const sliderId = slider.dataset.sliderId;
+                if (sliderId) {
+                    setupSlider(sliderId);
+                }
             });
         });
 
-        // Add click listeners to all close buttons
-        closeButtons.forEach(button => {
-            button.addEventListener('click', () => {
-                const modal = button.closest('.lightbox-modal');
-                closeModal(modal);
-            });
-        });
-
-        // Add click listeners to all backdrops
-        backdrops.forEach(backdrop => {
-            backdrop.addEventListener('click', () => {
-                const modal = backdrop.closest('.lightbox-modal');
-                closeModal(modal);
-            });
-        });
-        
-        // Optional: Close modal with Escape key
-        window.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') {
-                modals.forEach(modal => {
-                    if (modal.classList.contains('active')) {
-                        closeModal(modal);
-                    }
-                });
-            }
-        });
-    });
-
-    // --- Twitter Widget Loader ---
-    window.twttr = (function(d, s, id) {
-        var js, fjs = d.getElementsByTagName(s)[0],
-        t = window.twttr || {};
-        if (d.getElementById(id)) return t;
-        js = d.createElement(s);
-        js.id = id;
-        js.src = "https://platform.twitter.com/widgets.js";
-        fjs.parentNode.insertBefore(js, fjs);
-        t._e = [];
-        t.ready = function(f) {
-        t._e.push(f);
-        };
-        return t;
-    }(document, "script", "twitter-wjs"));
+        // --- Twitter Widget Loader ---
+        window.twttr = (function(d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0],
+            t = window.twttr || {};
+            if (d.getElementById(id)) return t;
+            js = d.createElement(s);
+            js.id = id;
+            js.src = "https://platform.twitter.com/widgets.js";
+            fjs.parentNode.insertBefore(js, fjs);
+            t._e = [];
+            t.ready = function(f) {
+                t._e.push(f);
+            };
+            return t;
+        }(document, "script", "twitter-wjs"));
     </script>
 
 </body>
